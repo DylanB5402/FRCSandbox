@@ -18,7 +18,7 @@
   "runArgs": [
     "--shm-size=2g"
   ],
-  "forwardPorts": [6080, 5901, 5808, 5810],
+  "forwardPorts": [6080, 5901, 5808, 5810, 3300],
   "portsAttributes": {
     "6080": {
       "label": "Sim desktop (noVNC)",
@@ -32,6 +32,11 @@
       "label": "AdvantageScope Lite",
       "protocol": "http",
       "onAutoForward": "openBrowserOnce"
+    },
+    "3300": {
+      "label": "Simulator controls",
+      "protocol": "http",
+      "onAutoForward": "silent"
     },
     "5810": {
       "label": "NetworkTables (sim)",
