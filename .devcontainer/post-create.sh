@@ -98,8 +98,11 @@ Unofficial WPILib Dev Container is ready.
   Build:            ./gradlew compileJava
   Sim:              ./gradlew run
                     or Command Palette → WPILib: Simulate Robot Code
+  Sim controls:     ${SIM_CONTROLS_URL}
+                    Enter this as the remote simulator controls URL in DogLog Studio.
 
-The sim GUI appears on the noVNC desktop. AdvantageScope Lite talks to sim NT over
-WSS via the public 5810 Codespaces forward.
+The sim GUI is disabled; use DogLog Studio for simulator controls. AdvantageScope
+Lite talks to sim NT over WSS via the public 5810 Codespaces forward. Port 3300
+is made public on attach for remote simulator controls.
 
 EOF

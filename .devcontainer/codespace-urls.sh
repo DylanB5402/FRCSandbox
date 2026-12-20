@@ -8,8 +8,10 @@ ascope_codespace_urls() {
     local domain="${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
     ASCOPE_LITE_URL="https://${CODESPACE_NAME}-5808.${domain}"
     ASCOPE_NT_HOST="${CODESPACE_NAME}-5810.${domain}"
+    SIM_CONTROLS_URL="wss://${CODESPACE_NAME}-3300.${domain}"
   else
     ASCOPE_LITE_URL="http://localhost:5808"
     ASCOPE_NT_HOST="127.0.0.1"
+    SIM_CONTROLS_URL="ws://localhost:3300"
   fi
 }

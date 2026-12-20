@@ -24,6 +24,8 @@ AdvantageScope Lite: ${ASCOPE_LITE_URL}
   Open that link (Ports → 5808, or the URL above).
   With sim running, Lite auto-connects to NT at ${ASCOPE_NT_HOST} over WSS.
   Port 5810 must be public (set below on Codespaces attach).
+DogLog Studio simulator controls: ${SIM_CONTROLS_URL}
+  Port 3300 must be public for remote controls.
 
 EOF
 
@@ -36,6 +38,9 @@ fi
 echo "Making NetworkTables port 5810 public..."
 gh codespace ports visibility 5810:public -c "$CODESPACE_NAME" || \
   echo "Warning: could not set 5810 public; toggle it in the Ports panel."
+echo "Making simulator controls port 3300 public..."
+gh codespace ports visibility 3300:public -c "$CODESPACE_NAME" || \
+  echo "Warning: could not set 3300 public; toggle it in the Ports panel."
 
 WPILIB_VSIX_VERSION="2027.0.0-alpha-8"
 echo "Installing WPILib VS Code extension ${WPILIB_VSIX_VERSION}..."

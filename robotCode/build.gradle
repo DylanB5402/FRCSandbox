@@ -86,7 +86,8 @@ test {
 }
 
 // Simulation configuration (e.g. environment variables).
-wpi.sim.addGui().defaultEnabled = true
+wpi.sim.addGui().defaultEnabled = false
+wpi.sim.addWebsocketsServer().defaultEnabled = true
 wpi.sim.addDriverstation()
 
 application.mainClass = ROBOT_MAIN_CLASS
