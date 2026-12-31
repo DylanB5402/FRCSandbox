@@ -1,0 +1,1 @@
+Archived Devcontainer setup with a bundled advantage scope lite, kept around for reference.
