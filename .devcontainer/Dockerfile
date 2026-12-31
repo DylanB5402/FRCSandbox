@@ -39,7 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # WPILib is not on the Marketplace ("use the installer"). Pre-extract the VSIX
 # so local Dev Containers have the files before VS Code Server scans extensions.
 # Codespaces still needs `code --install-extension` in post-attach.sh.
-ARG WPILIB_VSIX_VERSION=2027.0.0-alpha-8
+ARG WPILIB_VSIX_VERSION=2027.1.1-beta-1
 RUN EXT_DIR=/home/vscode/.vscode-server/extensions/wpilibsuite.vscode-wpilib-${WPILIB_VSIX_VERSION} \
     && mkdir -p "$EXT_DIR" \
     && wget -q "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v${WPILIB_VSIX_VERSION}/vscode-wpilib-${WPILIB_VSIX_VERSION}.vsix" \
@@ -58,6 +58,6 @@ RUN chmod +x /usr/local/share/wpilib-dc/*.sh
 USER vscode
 
 # Provide the WPILib installer layout expected by the extension and GradleRIO.
-RUN mkdir -p /home/vscode/.local/share/wpilib/2027_alpha8/maven \
+RUN mkdir -p /home/vscode/.local/share/wpilib/2027/maven \
     && jdk="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")" \
-    && ln -s "$jdk" /home/vscode/.local/share/wpilib/2027_alpha8/jdk
+    && ln -s "$jdk" /home/vscode/.local/share/wpilib/2027/jdk

@@ -27,7 +27,7 @@ echo "Making simulator controls port 3300 public..."
 gh codespace ports visibility 3300:public -c "$CODESPACE_NAME" || \
   echo "Warning: could not set 3300 public; toggle it in the Ports panel."
 
-WPILIB_VSIX_VERSION="2027.0.0-alpha-8"
+WPILIB_VSIX_VERSION="2027.1.1-beta-1"
 echo "Installing WPILib VS Code extension ${WPILIB_VSIX_VERSION}..."
 wget -q "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v${WPILIB_VSIX_VERSION}/vscode-wpilib-${WPILIB_VSIX_VERSION}.vsix" \
   -O /tmp/vscode-wpilib.vsix
