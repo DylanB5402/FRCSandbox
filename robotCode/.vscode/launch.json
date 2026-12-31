@@ -15,12 +15,6 @@
       "name": "WPILib Systemcore Debug",
       "request": "launch",
       "desktop": false
-    },
-    {
-      "type": "editor-browser",
-      "request": "launch",
-      "name": "AdvantageScope Lite",
-      "url": "http://localhost:5808"
     }
   ]
 }
