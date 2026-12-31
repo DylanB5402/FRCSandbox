@@ -11,7 +11,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         wget \
         unzip \
-        python3 \
         libgl1 \
         libglu1-mesa \
         libegl1 \

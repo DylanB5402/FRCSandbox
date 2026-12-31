@@ -35,6 +35,14 @@
         "vscjava.vscode-gradle"
       ],
       "settings": {
+        "java.jdt.ls.java.home": "/home/vscode/.local/share/wpilib/2027/jdk",
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-25",
+            "path": "/home/vscode/.local/share/wpilib/2027/jdk",
+            "default": true
+          }
+        ],
         "java.configuration.updateBuildConfiguration": "automatic",
         "wpilib.skipSelectSimulateExtension": true
       }
