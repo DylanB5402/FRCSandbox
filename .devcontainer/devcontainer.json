@@ -1,11 +1,15 @@
 {
   "name": "Unofficial WPILib Dev Container",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
+  "image": "mcr.microsoft.com/devcontainers/java:25-trixie",
   "remoteUser": "vscode",
-  "postCreateCommand": "bash /usr/local/share/wpilib-dc/post-create.sh",
-  "postAttachCommand": "bash /usr/local/share/wpilib-dc/post-attach.sh",
+  "containerEnv": {
+    "WPILIB_VERSION": "2027.1.1-beta-1"
+  },
+  "postCreateCommand": "dir=$HOME/.local/share/wpilib/2027 && mkdir -p \"$dir/maven\" && ln -sfn \"$JAVA_HOME\" \"$dir/jdk\" && curl -fsSL \"https://github.com/wpilibsuite/vscode-wpilib/releases/download/v$WPILIB_VERSION/vscode-wpilib-$WPILIB_VERSION.vsix\" -o \"$dir/wpilib.vsix\"",
+  "postAttachCommand": {
+    "wpilib": "code --list-extensions --show-versions | grep -Fxiq \"wpilibsuite.vscode-wpilib@$WPILIB_VERSION\" || code --install-extension \"$HOME/.local/share/wpilib/2027/wpilib.vsix\" --force",
+    "doglog": "if [ -n \"$CODESPACE_NAME\" ]; then gh codespace ports visibility 5810:public 3300:public -c \"$CODESPACE_NAME\" || echo 'Make ports 5810 and 3300 public in the Ports panel.'; domain=${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}; echo \"NetworkTables: wss://$CODESPACE_NAME-5810.$domain\"; echo \"Simulator controls: wss://$CODESPACE_NAME-3300.$domain\"; else echo 'NetworkTables: ws://localhost:5810'; echo 'Simulator controls: ws://localhost:3300'; fi"
+  },
   "waitFor": "postCreateCommand",
   "hostRequirements": {
     "cpus": 4,
@@ -31,7 +35,6 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "vscjava.vscode-java-pack",
         "vscjava.vscode-gradle"
       ],
       "settings": {
