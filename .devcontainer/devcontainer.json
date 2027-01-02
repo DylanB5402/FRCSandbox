@@ -6,10 +6,10 @@
     "WPILIB_VERSION": "2027.1.1-beta-1"
   },
   "postCreateCommand": "dir=$HOME/.local/share/wpilib/2027 && mkdir -p \"$dir/maven\" && ln -sfn \"$JAVA_HOME\" \"$dir/jdk\" && curl -fsSL \"https://github.com/wpilibsuite/vscode-wpilib/releases/download/v$WPILIB_VERSION/vscode-wpilib-$WPILIB_VERSION.vsix\" -o \"$dir/wpilib.vsix\"",
-  "postAttachCommand": {
-    "wpilib": "code --list-extensions --show-versions | grep -Fxiq \"wpilibsuite.vscode-wpilib@$WPILIB_VERSION\" || code --install-extension \"$HOME/.local/share/wpilib/2027/wpilib.vsix\" --force",
-    "doglog": "if [ -n \"$CODESPACE_NAME\" ]; then gh codespace ports visibility 5810:public 3300:public -c \"$CODESPACE_NAME\" || echo 'Make ports 5810 and 3300 public in the Ports panel.'; domain=${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}; echo \"NetworkTables: wss://$CODESPACE_NAME-5810.$domain\"; echo \"Simulator controls: wss://$CODESPACE_NAME-3300.$domain\"; else echo 'NetworkTables: ws://localhost:5810'; echo 'Simulator controls: ws://localhost:3300'; fi"
-  },
+  "postAttachCommand": [
+    "bash", "-c",
+    "if [ \"$CODESPACES\" = true ]; then\n  gh codespace ports visibility 5810:public -c \"$CODESPACE_NAME\"\n  gh codespace ports visibility 3300:public -c \"$CODESPACE_NAME\"\n  domain=${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}\n  echo \"NetworkTables: wss://$CODESPACE_NAME-5810.$domain\"\n  echo \"Simulator controls: wss://$CODESPACE_NAME-3300.$domain\"\nelse\n  echo 'NetworkTables: ws://localhost:5810'\n  echo 'Simulator controls: ws://localhost:3300'\nfi\ncode --list-extensions --show-versions | grep -Fxiq \"wpilibsuite.vscode-wpilib@$WPILIB_VERSION\" || code --install-extension \"$HOME/.local/share/wpilib/2027/wpilib.vsix\" --force"
+  ],
   "waitFor": "postCreateCommand",
   "hostRequirements": {
     "cpus": 4,
